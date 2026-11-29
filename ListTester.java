@@ -1146,46 +1146,45 @@ public class ListTester {
 
 			// ListIterator
 			if (SUPPORTS_LIST_ITERATOR) {
-				//TODO: Luis
-				// listIterator() throws no Exception
-				// listIterator(), nextIndex() returns 0
-				// listIterator(), previousIndex() returns -1
-				// listIterator(-1) throws IndexOutOfBoundsException
-				// listIterator(0) throws no Exception
-				// listIterator(1) throws no Exception
-				// listIterator(2) throws no Exception
-				// listIterator(3) throws IndexOutOfBoundsException
-				// listIterator(0), hasPrevious() returns false
-				// listIterator(1), hasPrevious() returns true
-				// listIterator(2), hasPrevious() returns true
-				// listIterator(0), hasNext() returns true
-				// listIterator(1), hasNext() returns true
-				// listIterator(2), hasNext() returns false
-				// listIterator(0), previous() throws NoSuchElementException
-				// listIterator(1), previous() returns A
-				// listIterator(2), previous() returns C
-				// listIterator(0), next() returns A
-				// listIterator(1), next() returns C
-				// listIterator(2), next() throws NoSuchElementException
-				// listIterator(0), add(X) throws no Exception
-				// listIterator(1), add(X) throws no Exception
-				// listIterator(2), add(X) throws no Exception
-				// listIterator(0), nextIndex() returns 0
-				// listIterator(1), nextIndex() returns 1
-				// listIterator(2), nextIndex() returns 2
-				// listIterator(0), previousIndex() returns -1
-				// listIterator(1), previousIndex() returns 0
-				// listIterator(2), previousIndex() returns 1
-				// listIterator(0), set(X) throws IllegalStateException
-				// listIterator(0), remove() throws IllegalStateException
-				// listIterator(0), next(), set(X) throws no Exception
-				// listIterator(1), next(), set(X) throws no Exception
-				// listIterator(0), next(), remove() throws no Exception
-				// listIterator(1), next(), remove() throws no Exception
-				// listIterator(1), previous(), set(X) throws no Exception
-				// listIterator(2), previous(), set(X) throws no Exception
-				// listIterator(1), previous(), remove() throws no Exception
-				// listIterator(2), previous(), remove() throws no Exception
+				printTest(scenarioName+"_testListIter", testListIter(scenario.build(), Result.NoException));
+				printTest(scenarioName+"_testListIterNextIndex",testListIterNextIndex(WrapIt.prep(scenario.build(),true).getListIterator(), 0, Result.MatchingValue));
+				printTest(scenarioName+"_testListIterPreviousIndex",testListIterPreviousIndex(WrapIt.prep(scenario.build(),true).getListIterator(), -1, Result.MatchingValue));
+				printTest(contentsString+"_testListIterNeg1", testListIter(scenario.build(), -1, Result.IndexOutOfBounds));
+				printTest(contentsString+"_testListIter0", testListIter(scenario.build(), 0, Result.NoException));
+				printTest(contentsString+"_testListIter1", testListIter(scenario.build(), 1, Result.NoException));
+				printTest(contentsString+"_testListIter2", testListIter(scenario.build(), 2, Result.NoException));
+				printTest(contentsString+"_testListIter3", testListIter(scenario.build(), 3, Result.IndexOutOfBounds));
+				printTest(contentsString+"_testListIter0HasPrevious", testListIterHasPrevious(WrapIt.prep(scenario.build(),0).getListIterator(), Result.False));
+				printTest(contentsString+"_testListIter1HasPrevious", testListIterHasPrevious(WrapIt.prep(scenario.build(),1).getListIterator(), Result.True));
+				printTest(contentsString+"_testListIter2HasPrevious", testListIterHasPrevious(WrapIt.prep(scenario.build(),2).getListIterator(),Result.True));
+				printTest(contentsString+"_testListIter0HasNext", testListIterHasNext(WrapIt.prep(scenario.build(),0).getListIterator(), Result.True));
+				printTest(contentsString+"_testListIter1HasNext", testListIterHasNext(WrapIt.prep(scenario.build(),1).getListIterator(), Result.True));
+				printTest(contentsString+"_testListIter2HasNext", testListIterHasNext(WrapIt.prep(scenario.build(),2).getListIterator(), Result.False));
+				printTest(contentsString+"_testListIter0Previous", testListIterPrevious(WrapIt.prep(scenario.build(),0).getListIterator(), null, Result.NoSuchElement));
+				printTest(contentsString+"_testListIter1Previous", testListIterPrevious(WrapIt.prep(scenario.build(),1).getListIterator(), contents[0], Result.MatchingValue));
+				printTest(contentsString+"_testListIter2Previous", testListIterPrevious(WrapIt.prep(scenario.build(),2).getListIterator(), contents[1], Result.MatchingValue));
+				printTest(contentsString+"_testListIter0Next", testListIterNext(WrapIt.prep(scenario.build(),0).getListIterator(), contents[0], Result.MatchingValue));
+				printTest(contentsString+"_testListIter1Next", testListIterNext(WrapIt.prep(scenario.build(),1).getListIterator(), contents[1], Result.MatchingValue));
+				printTest(contentsString+"_testListIter2Next", testListIterNext(WrapIt.prep(scenario.build(),2).getListIterator(), null, Result.NoSuchElement));
+				printTest(contentsString+"_testListIter0AddX", testListIterAdd(WrapIt.prep(scenario.build(),0).getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter1AddX", testListIterAdd(WrapIt.prep(scenario.build(),1).getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter2AddX", testListIterAdd(WrapIt.prep(scenario.build(),2).getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter0NextIndex", testListIterNextIndex(WrapIt.prep(scenario.build(),0).getListIterator(), 0, Result.MatchingValue));
+				printTest(contentsString+"_testListIter1NextIndex", testListIterNextIndex(WrapIt.prep(scenario.build(),1).getListIterator(), 1, Result.MatchingValue));
+				printTest(contentsString+"_testListIter2NextIndex", testListIterNextIndex(WrapIt.prep(scenario.build(),2).getListIterator(), 2, Result.MatchingValue));
+				printTest(contentsString+"_testListIter0PreviousIndex", testListIterPreviousIndex(WrapIt.prep(scenario.build(),0).getListIterator(), -1, Result.MatchingValue));
+				printTest(contentsString+"_testListIter1PreviousIndex", testListIterPreviousIndex(WrapIt.prep(scenario.build(),1).getListIterator(), 0, Result.MatchingValue));
+				printTest(contentsString+"_testListIter2PreviousIndex", testListIterPreviousIndex(WrapIt.prep(scenario.build(),2).getListIterator(), 1, Result.MatchingValue));
+				printTest(contentsString+"_testList0IterSetX", testListIterSet(WrapIt.prep(scenario.build(),0).getListIterator(), ELEMENT_X, Result.IllegalState));
+				printTest(contentsString+"_testListIter0Remove", testListIterRemove(WrapIt.prep(scenario.build(),0).getListIterator(), Result.IllegalState));
+				printTest(contentsString+"_testListIter0SetX", testListIterSet(WrapIt.prep(scenario.build(),0).next().getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter1SetX", testListIterSet(WrapIt.prep(scenario.build(),1).next().getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter0NextRemove", testListIterRemove(WrapIt.prep(scenario.build(),0).next().getListIterator(), Result.NoException));
+				printTest(contentsString+"_testListIter1NextRemove", testListIterRemove(WrapIt.prep(scenario.build(),1).next().getListIterator(), Result.NoException));
+				printTest(contentsString+"_testListIter1PreviousSetX", testListIterSet(WrapIt.prep(scenario.build(),1).previous().getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter2PreviousSetX", testListIterSet(WrapIt.prep(scenario.build(),2).previous().getListIterator(), ELEMENT_X, Result.NoException));
+				printTest(contentsString+"_testListIter1PreviousRemove", testListIterRemove(WrapIt.prep(scenario.build(),1).previous().getListIterator(),Result.NoException));
+				printTest(contentsString+"_testListIter2PreviousRemove", testListIterRemove(WrapIt.prep(scenario.build(),2).previous().getListIterator(),Result.NoException));
 			} else {
 				printTest(scenarioName + "_testListIter", testListIter(scenario.build(), Result.UnsupportedOperation));
 				printTest(scenarioName + "_testListIter0", testListIter(scenario.build(), 0, Result.UnsupportedOperation));
